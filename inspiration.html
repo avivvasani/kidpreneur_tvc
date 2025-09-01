@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kidpreneur · Inspiration</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:"SF Pro Display",-apple-system,system-ui,Roboto,sans-serif;
+      color:#fff;
+      overflow-x:hidden;
+      position:relative;
+      min-height:100vh;
+      background:#000;
+    }
+
+    /* Background same as index */
+    .bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-3;
+      background:radial-gradient(at 20% 30%, rgba(100,210,255,0.2), transparent 60%),
+                 radial-gradient(at 80% 20%, rgba(255,79,165,0.2), transparent 60%),
+                 radial-gradient(at 50% 80%, rgba(255,255,0,0.1), transparent 70%);
+      background-size:300% 300%;
+      animation:moveGradient 15s ease infinite;
+    }
+    @keyframes moveGradient{
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+    .particles{
+      position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;
+    }
+    .particle{
+      background:rgba(255,255,255,0.1);border-radius:50%;position:absolute;filter:blur(6px);
+      animation:float 20s linear infinite;
+    }
+    @keyframes float{
+      0%{transform:translateY(0);opacity:.7}
+      50%{transform:translateY(-50vh);opacity:.3}
+      100%{transform:translateY(0);opacity:.7}
+    }
+
+    header{
+      text-align:center;padding:64px 24px;position:relative;z-index:1;
+      transition:transform .3s ease-out;
+    }
+    header h1{font-size:3rem;font-weight:800;letter-spacing:-2px;margin-bottom:8px}
+    header h2{font-size:1.5rem;font-weight:600;opacity:.7}
+    .timeline{
+      max-width:800px;margin:0 auto;padding:24px;
+      position:relative;
+    }
+    .timeline::before{
+      content:'';position:absolute;top:0;left:50%;width:2px;height:100%;
+      background:rgba(255,255,255,0.2);
+    }
+    .entry{position:relative;margin-bottom:40px}
+    .entry::before{
+      content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:14px;height:14px;background:#007aff;border-radius:50%;
+      border:2px solid #fff;z-index:1;
+    }
+    .content{
+      background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+      border-radius:12px;padding:20px;
+      width:45%;
+      opacity:0;
+    }
+    .content h3{font-size:1.5rem;font-weight:700;margin-bottom:8px}
+    .content p{font-size:1rem;opacity:.8}
+    .entry:nth-child(odd) .content{float:left;transform:translateX(-20px)}
+    .entry:nth-child(even) .content{float:right;transform:translateX(20px)}
+    .clearfix::after{content:'';display:table;clear:both}
+    .dock{
+      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+      background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);
+      padding:12px 24px;border-radius:40px;
+      display:flex;gap:12px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    }
+    .dock a img{width:40px;height:40px;transition:transform .2s ease-out}
+    .dock a:hover img{transform:scale(1.15) translateY(-5px)}
+    footer{text-align:center;padding:40px;opacity:.5;font-size:0.8rem}
+  </style>
+</head>
+<body>
+
+  <!-- Animated gradient background -->
+  <div class="bg"></div>
+
+  <!-- Floating particles -->
+  <div class="particles"></div>
+
+  <header>
+    <h1>Inspiration</h1>
+    <h2>Stories of great kidpreneurs.</h2>
+  </header>
+
+  <main>
+    <div class="timeline clearfix">
+      <div class="entry">
+        <div class="content">
+          <h3>2024: Project: GreenThumb</h3>
+          <p>A plant care app using machine learning to diagnose plant health and provide personalized care advice.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="content">
+          <h3>2023: Launch of CodeAGS Hub</h3>
+          <p>The official platform for all things Kidpreneur and coding, connecting students globally with resources and mentors.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="content">
+          <h3>2022: Global Kidpreneur Challenge</h3>
+          <p>The first annual competition where young innovators presented their business ideas to a panel of judges and investors.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="content">
+          <h3>2021: First Robotics Team</h3>
+          <p>The first team of Kidpreneur students competed in a national robotics competition, winning a major innovation award.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="dock">
+    <a href="about.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/info.png" alt="About"></a>
+    <a href="explore.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/compass.png" alt="Explore"></a>
+    <a href="ideas.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/light-on.png" alt="Ideas"></a>
+    <a href="gallery.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/image.png" alt="Gallery"></a>
+    <a href="index.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/home.png" alt="Home"></a>
+  </div>
+
+  <footer>© 2025 CodeAGS · Ashoka Group of Schools</footer>
+
+  <script>
+    // Animate timeline entries on scroll
+    const entries=document.querySelectorAll('.entry .content');
+    function revealOnScroll(){
+      const trigger=window.innerHeight*0.9;
+      entries.forEach(el=>{
+        const rect=el.getBoundingClientRect();
+        if(rect.top<trigger){
+          anime({targets:el,opacity:[0,1],translateY:[50,0],duration:1200,easing:'spring(1,80,12,0)'});
+        }
+      });
+    }
+    window.addEventListener('scroll',revealOnScroll);
+    revealOnScroll();
+
+    // Particles (same as index.html)
+    const particles=document.querySelector('.particles');
+    for(let i=0;i<20;i++){
+      const p=document.createElement('div');
+      p.classList.add('particle');
+      const size=Math.random()*20+10;
+      p.style.width=size+'px';p.style.height=size+'px';
+      p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';
+      p.style.background=`rgba(255,255,255,${Math.random()*0.12+0.05})`;
+      p.style.animationDelay=`${-Math.random()*30}s`;
+      particles.appendChild(p);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About · Kidpreneur</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:"SF Pro Display",-apple-system,system-ui,Roboto,sans-serif;
+      color:#fff;overflow-x:hidden;background:#000;min-height:100vh;position:relative;
+    }
+
+    /* EXACT same background as index.html */
+    .bg{
+      position:fixed;top:0;left:0;width:100%;height:100%;z-index:-3;
+      background:radial-gradient(at 20% 30%, rgba(100,210,255,0.25), transparent 60%),
+                 radial-gradient(at 80% 20%, rgba(255,79,165,0.25), transparent 60%),
+                 radial-gradient(at 50% 80%, rgba(255,255,0,0.15), transparent 70%);
+      background-size:300% 300%;
+      animation:moveGradient 15s ease infinite;
+    }
+    @keyframes moveGradient{
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+    .particles{
+      position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;
+    }
+    .particle{
+      background:rgba(255,255,255,0.1);border-radius:50%;position:absolute;filter:blur(6px);
+      animation:float 20s linear infinite;
+    }
+    @keyframes float{
+      0%{transform:translateY(0);opacity:.7}
+      50%{transform:translateY(-50vh);opacity:.3}
+      100%{transform:translateY(0);opacity:.7}
+    }
+
+    header{
+      text-align:center;padding:64px 24px;position:relative;z-index:1;
+      transition:transform .3s ease-out;
+    }
+    header h1{font-size:3rem;font-weight:800;letter-spacing:-2px;margin-bottom:8px}
+    header h2{font-size:1.5rem;font-weight:600;opacity:.7}
+    .content{
+      max-width:800px;margin:0 auto;padding:0 24px;
+      line-height:1.6;font-size:1.1rem;opacity:.9;
+    }
+    .dock{
+      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+      background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);
+      padding:12px 24px;border-radius:40px;
+      display:flex;gap:12px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    }
+    .dock a img{
+      width:40px;height:40px;
+      transition:transform .2s ease-out;
+    }
+    .dock a:hover img{transform:scale(1.15) translateY(-5px)}
+    footer{text-align:center;padding:40px;opacity:.5;font-size:0.8rem}
+  </style>
+</head>
+<body>
+
+  <!-- Animated gradient background -->
+  <div class="bg"></div>
+  
+  <!-- Floating particles -->
+  <div class="particles"></div>
+
+  <header>
+    <h1>About Us</h1>
+    <h2>The official hub for young innovators.</h2>
+  </header>
+
+  <main>
+    <div class="content">
+      <p>Welcome to the Kidpreneur & CodeAGS Hub, a dedicated space where young minds transform innovative ideas into reality through the power of code. We believe that coding is not just a skill, but a superpower that unlocks creativity and business potential. This platform is designed to inspire, educate, and connect the next generation of kid-friendly entrepreneurs and developers. From building your first app to launching a small business, we're here to support every step of your journey.</p>
+    </div>
+  </main>
+
+  <div class="dock">
+    <a href="index.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/home.png" alt="Home"></a>
+    <a href="explore.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/compass.png" alt="Explore"></a>
+    <a href="ideas.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/light-on.png" alt="Ideas"></a>
+    <a href="gallery.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/image.png" alt="Gallery"></a>
+    <a href="inspiration.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/rocket.png" alt="Inspiration"></a>
+  </div>
+
+  <footer>© 2025 CodeAGS · Ashoka Group of Schools</footer>
+
+  <script>
+    // Particles (same as index.html)
+    const particles=document.querySelector('.particles');
+    for(let i=0;i<20;i++){
+      const p=document.createElement('div');
+      p.classList.add('particle');
+      const size=Math.random()*20+10;
+      p.style.width=size+'px';p.style.height=size+'px';
+      p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';
+      p.style.background=`rgba(255,255,255,${Math.random()*0.12+0.05})`;
+      p.style.animationDelay=`${-Math.random()*30}s`;
+      particles.appendChild(p);
+    }
+    
+    // Animate header
+    anime({
+      targets: 'header',
+      opacity:[0,1],
+      translateY:[-50,0],
+      duration:1200,
+      easing:'spring(1,80,12,0)'
+    });
+    
+    // Parallax effect
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY*0.25;
+      document.querySelector('header').style.transform=`translateY(${y}px)`;
+    });
+  </script>
+</body>
+</html>

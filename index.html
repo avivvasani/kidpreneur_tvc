@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kidpreneur · CodeAGS</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:"SF Pro Display",-apple-system,system-ui,Roboto,sans-serif;
+      color:#fff;
+      overflow-x:hidden;
+      position:relative;
+      min-height:100vh;
+      background:#000;
+    }
+
+    /* Dark animated gradient wallpaper */
+    .bg{
+      position:fixed;
+      top:0;left:0;
+      width:100%;
+      height:100%;
+      z-index:-3;
+      background:radial-gradient(at 20% 30%, rgba(100,210,255,0.2), transparent 60%),
+                 radial-gradient(at 80% 20%, rgba(255,79,165,0.2), transparent 60%),
+                 radial-gradient(at 50% 80%, rgba(255,255,0,0.1), transparent 70%);
+      background-size:300% 300%;
+      animation:moveGradient 15s ease infinite;
+    }
+
+    @keyframes moveGradient{
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+    
+    /* Floating particles effect */
+    .particles{
+      position:fixed;
+      top:0;left:0;
+      width:100%;height:100%;
+      z-index:-2;
+      pointer-events:none;
+    }
+    .particle{
+      background:rgba(255,255,255,0.1);
+      border-radius:50%;
+      position:absolute;
+      filter:blur(6px);
+      animation:float 20s linear infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);opacity:.7}
+      50%{transform:translateY(-50vh);opacity:.3}
+      100%{transform:translateY(0);opacity:.7}
+    }
+
+    header{
+      text-align:center;
+      padding:64px 24px;
+      position:relative;
+      z-index:1;
+      transition:transform .3s ease-out;
+    }
+    header h1{
+      font-size:3rem;
+      font-weight:800;
+      letter-spacing:-2px;
+      margin-bottom:8px;
+    }
+    header h2{
+      font-size:1.5rem;
+      font-weight:600;
+      opacity:.7;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+      gap:24px;
+      max-width:960px;
+      margin:0 auto;
+      padding:0 24px;
+    }
+    .app-icon{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:24px;
+      padding:24px;
+      text-align:center;
+      transition:transform .2s ease-out, box-shadow .2s ease-out;
+      cursor:pointer;
+      transform:perspective(1000px) rotateX(0deg);
+      transform-style:preserve-3d;
+    }
+    .app-icon:hover{
+      transform:translateY(-10px) scale(1.05) rotateX(5deg);
+      box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    }
+    .app-icon img{
+      width:80px;height:80px;
+      margin-bottom:16px;
+    }
+    .app-icon h3{
+      font-size:1rem;font-weight:600;
+    }
+    footer{
+      text-align:center;
+      padding:40px;
+      opacity:.5;
+      font-size:0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated gradient background -->
+  <div class="bg"></div>
+
+  <!-- Floating particles -->
+  <div class="particles"></div>
+
+  <header>
+    <h1>Kidpreneur.</h1>
+    <h2>The official hub for young innovators.</h2>
+  </header>
+
+  <main>
+    <div class="grid">
+      <a class="app-icon" href="about.html">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/info.png" alt="About">
+        <h3>About Us</h3>
+      </a>
+      <a class="app-icon" href="explore.html">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/compass.png" alt="Explore">
+        <h3>Explore</h3>
+      </a>
+      <a class="app-icon" href="ideas.html">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/light-on.png" alt="Ideas">
+        <h3>New Ideas</h3>
+      </a>
+      <a class="app-icon" href="gallery.html">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/image.png" alt="Gallery">
+        <h3>Gallery</h3>
+      </a>
+      <a class="app-icon" href="inspiration.html">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/rocket.png" alt="Inspiration">
+        <h3>Inspiration</h3>
+      </a>
+    </div>
+  </main>
+
+  <footer>© 2025 CodeAGS · Ashoka Group of Schools</footer>
+
+  <script>
+    // Animate grid icons in like iOS spring load
+    anime({
+      targets: '.app-icon',
+      opacity:[0,1],
+      translateY:[60,0],
+      delay:anime.stagger(250,{start:500}),
+      duration:1200,
+      easing:'spring(1, 80, 12, 0)'
+    });
+
+    // Subtle parallax for header
+    window.addEventListener('scroll', ()=> {
+      const y = window.scrollY * 0.25;
+      document.querySelector('header').style.transform = `translateY(${y}px)`;
+    });
+
+    // Randomize floating particles
+    const particles = document.querySelector('.particles');
+    for(let i=0; i<20; i++){
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      const size = Math.random() * 20 + 10;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.background = `rgba(255,255,255,${Math.random() * 0.12 + 0.05})`;
+      p.style.animationDelay = `${-Math.random() * 30}s`;
+      particles.appendChild(p);
+    }
+  </script>
+</body>
+</html>

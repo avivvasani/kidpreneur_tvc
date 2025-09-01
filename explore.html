@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore · Kidpreneur</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:"SF Pro Display",-apple-system,system-ui,Roboto,sans-serif;
+      color:#fff;overflow-x:hidden;background:#000;min-height:100vh;position:relative;
+    }
+
+    /* EXACT same background as index.html */
+    .bg{
+      position:fixed;top:0;left:0;width:100%;height:100%;z-index:-3;
+      background:radial-gradient(at 20% 30%, rgba(100,210,255,0.25), transparent 60%),
+                 radial-gradient(at 80% 20%, rgba(255,79,165,0.25), transparent 60%),
+                 radial-gradient(at 50% 80%, rgba(255,255,0,0.15), transparent 70%);
+      background-size:300% 300%;
+      animation:moveGradient 15s ease infinite;
+    }
+    @keyframes moveGradient{
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+    .particles{
+      position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;
+    }
+    .particle{
+      background:rgba(255,255,255,0.1);border-radius:50%;position:absolute;filter:blur(6px);
+      animation:float 20s linear infinite;
+    }
+    @keyframes float{
+      0%{transform:translateY(0);opacity:.7}
+      50%{transform:translateY(-50vh);opacity:.3}
+      100%{transform:translateY(0);opacity:.7}
+    }
+
+    header{
+      text-align:center;padding:64px 24px;position:relative;z-index:1;
+      transition:transform .3s ease-out;
+    }
+    header h1{font-size:3rem;font-weight:800;letter-spacing:-2px;margin-bottom:8px}
+    header h2{font-size:1.5rem;font-weight:600;opacity:.7}
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:24px;max-width:1200px;margin:0 auto;padding:0 24px;
+    }
+    .card{
+      background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+      border-radius:18px;overflow:hidden;cursor:pointer;position:relative;
+      transform:perspective(1000px) rotateX(0deg);
+      transform-style:preserve-3d;
+      transition:all .3s cubic-bezier(0.2,0.8,0.2,1);
+      box-shadow:0 8px 30px rgba(0,0,0,0.2);
+    }
+    .card:hover{
+      transform:translateY(-10px) scale(1.03) rotateX(5deg);
+      box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    }
+    .card img{width:100%;height:auto;display:block;border-bottom:1px solid rgba(255,255,255,0.1)}
+    .card-content{padding:20px}
+    .card h3{font-size:1.25rem;font-weight:700;margin-bottom:4px}
+    .card p{font-size:1rem;opacity:0.6}
+    .dock{
+      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+      background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);
+      padding:12px 24px;border-radius:40px;
+      display:flex;gap:12px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    }
+    .dock a img{width:40px;height:40px;transition:transform .2s ease-out}
+    .dock a:hover img{transform:scale(1.15) translateY(-5px)}
+    footer{text-align:center;padding:40px;opacity:.5;font-size:0.8rem}
+  </style>
+</head>
+<body>
+
+  <!-- Animated gradient background -->
+  <div class="bg"></div>
+
+  <!-- Floating particles -->
+  <div class="particles"></div>
+
+  <header>
+    <h1>Explore</h1>
+    <h2>Discover coding concepts and topics.</h2>
+  </header>
+
+  <main>
+    <div class="grid" id="explore-grid">
+      <!-- Cards will be populated here by JavaScript -->
+    </div>
+  </main>
+
+  <div class="dock">
+    <a href="about.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/info.png" alt="About"></a>
+    <a href="index.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/home.png" alt="Home"></a>
+    <a href="ideas.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/light-on.png" alt="Ideas"></a>
+    <a href="gallery.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/image.png" alt="Gallery"></a>
+    <a href="inspiration.html"><img src="https://img.icons8.com/ios-filled/100/ffffff/rocket.png" alt="Inspiration"></a>
+  </div>
+
+  <footer>© 2025 CodeAGS · Ashoka Group of Schools</footer>
+
+  <script>
+    // Data for topics
+    const topics = [
+      {
+        title: "Python Basics",
+        subtitle: "For Beginners",
+        image: "https://placehold.co/400x500/083344/f0f9ff?text=Python",
+        desc: "Learn the fundamentals of Python, from variables to loops.",
+      },
+      {
+        title: "Web Development",
+        subtitle: "HTML, CSS & JS",
+        image: "https://placehold.co/400x500/1e40af/bfdbfe?text=Web+Dev",
+        desc: "Create beautiful websites with HTML, style them with CSS, and add functionality with JavaScript.",
+      },
+      {
+        title: "App Design",
+        subtitle: "UI/UX for Mobile",
+        image: "https://placehold.co/400x500/4c0519/fecdd3?text=App+Design",
+        desc: "Discover the principles of good user interface and user experience design for mobile apps.",
+      },
+    ];
+
+    function createCard(item) {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.title}" onerror="this.onerror=null;this.src='https://placehold.co/400x500/1e293b/d4d4d4?text=Placeholder'" />
+        <div class="card-content">
+          <h3>${item.title}</h3>
+          <p>${item.subtitle}</p>
+        </div>
+      `;
+      return card;
+    }
+
+    function loadContent() {
+      const grid = document.getElementById("explore-grid");
+      topics.forEach(item => grid.appendChild(createCard(item)));
+      
+      anime({
+        targets: '.grid .card',
+        opacity: [0, 1],
+        translateY: [60, 0],
+        delay: anime.stagger(150, { start: 500 }),
+        duration: 1200,
+        easing: 'spring(1, 80, 12, 0)'
+      });
+    }
+
+    // Particles (same as index.html)
+    const particles=document.querySelector('.particles');
+    for(let i=0;i<20;i++){
+      const p=document.createElement('div');
+      p.classList.add('particle');
+      const size=Math.random()*20+10;
+      p.style.width=size+'px';p.style.height=size+'px';
+      p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';
+      p.style.background=`rgba(255,255,255,${Math.random()*0.12+0.05})`;
+      p.style.animationDelay=`${-Math.random()*30}s`;
+      particles.appendChild(p);
+    }
+
+    // parallax header
+    window.addEventListener('scroll',()=> {
+      const y=window.scrollY*0.25;
+      document.querySelector('header').style.transform=`translateY(${y}px)`;
+    });
+
+    window.onload = loadContent;
+  </script>
+</body>
+</html>
